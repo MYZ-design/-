@@ -1,0 +1,50 @@
+<!-- my-courses.wxml -->
+<view class="container">
+  <!-- 学期选择 -->
+  <view class="semester-select">
+    <!-- 修改 value 为 semesterIndex -->
+    <picker bindchange="changeSemester" value="{{semesterIndex}}" range="{{semesters}}">
+      <view class="picker">
+        {{semester}}
+        <image class="arrow" src="/images/arrow-down.png"></image>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 已选课程列表 -->
+  <block wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <block wx:else>
+    <block wx:if="{{courses.length > 0}}">
+      <view class="course-list">
+        <view class="course-item" wx:for="{{courses}}" wx:key="_id">
+          <view class="course-info" bindtap="goToCourseDetail" data-id="{{_id}}">
+            <view class="course-title">{{name}}</view>
+            <view class="course-teacher">授课教师：{{teacher}}</view>
+            <view class="course-time">上课时间：{{time}}</view>
+            <view class="course-location">上课地点：{{location}}</view>
+          </view>
+          
+          <view class="course-actions">
+            <button class="action-btn comment-btn" bindtap="goToComments" data-id="{{_id}}">
+              评价课程
+            </button>
+            <button class="action-btn cancel-btn" bindtap="cancelSelect" data-id="{{_id}}" data-name="{{name}}">
+              取消选课
+            </button>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <block wx:else>
+      <view class="empty-tip">
+        暂无已选课程
+      </view>
+    </block>
+  </block>
+</view>

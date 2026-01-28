@@ -1,0 +1,118 @@
+/** course-detail.wxss **/
+.loading {
+    text-align: center;
+    padding: 100rpx 0;
+    color: #999;
+  }
+  .course-info {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20rpx;
+    margin-bottom: 20rpx;
+  }
+  .course-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15rpx;
+  }
+  .course-teacher,
+  .course-time,
+  .course-location,
+  .course-category {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 10rpx;
+  }
+  .course-count {
+    font-size: 16px;
+    color: #666;
+    margin-top: 15rpx;
+  }
+  .count-full {
+    color: #ff4d4f;
+  }
+  .course-desc {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20rpx;
+    margin-bottom: 20rpx;
+  }
+  .desc-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15rpx;
+  }
+  .desc-content {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+  }
+  .select-area {
+    text-align: center;
+    margin-bottom: 20rpx;
+  }
+  .comments-area {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20rpx;
+  }
+  .comments-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15rpx;
+  }
+  .comment-btn {
+    background-color: #3cc51f;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 5rpx 15rpx;
+    font-size: 14px;
+  }
+  .comments-list {
+    margin-top: 15rpx;
+  }
+  .comment-item {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15rpx;
+    margin-bottom: 15rpx;
+  }
+  .comment-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .comment-user {
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 5rpx;
+  }
+  .comment-content {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5rpx;
+  }
+  .comment-time {
+    font-size: 12px;
+    color: #999;
+  }
+  .no-comments {
+    text-align: center;
+    color: #999;
+    padding: 20rpx 0;
+  }
+  .empty-tip {
+    text-align: center;
+    color: #999;
+    padding: 100rpx 0;
+    font-size: 18px;
+  }

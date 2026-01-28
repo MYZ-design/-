@@ -1,0 +1,50 @@
+<!-- notifications.wxml -->
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar" wx:if="{{notifications.length > 0}}">
+    <button class="clear-btn" bindtap="clearAllNotifications">
+      清空所有
+    </button>
+  </view>
+
+  <!-- 消息列表 -->
+  <block wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <block wx:else>
+    <block wx:if="{{notifications.length > 0}}">
+      <view class="notification-list">
+        <view 
+          class="notification-item {{!read ? 'unread' : ''}}" 
+          wx:for="{{notifications}}" 
+          wx:key="_id"
+          bindtap="viewNotificationDetail"
+          data-id="{{_id}}"
+        >
+          <view class="notification-header">
+            <text class="notification-title">{{title}}</text>
+            <text class="notification-time">{{createTime}}</text>
+            <view class="unread-badge" wx:if="{{!read}}"></view>
+          </view>
+          <view class="notification-content">
+            {{content}}
+          </view>
+          <view class="notification-actions">
+            <button class="delete-btn" bindtap="deleteNotification" data-id="{{_id}}">
+              删除
+            </button>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <block wx:else>
+      <view class="empty-tip">
+        <text>暂无消息通知</text>
+      </view>
+    </block>
+  </block>
+</view>

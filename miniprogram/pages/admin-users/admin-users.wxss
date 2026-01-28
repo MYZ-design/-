@@ -1,0 +1,212 @@
+/** admin-users.wxss **/
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10rpx;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20rpx;
+  }
+  
+  .add-btn {
+    background-color: #3cc51f;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10rpx 20rpx;
+    font-size: 14px;
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 100rpx 0;
+    color: #999;
+  }
+  
+  .user-list {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .user-item {
+    padding: 20rpx;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .user-item:last-child {
+    border-bottom: none;
+  }
+  
+  .user-info {
+    flex: 1;
+  }
+  
+  .user-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10rpx;
+  }
+  
+  .user-id,
+  .user-class {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5rpx;
+  }
+  
+  .user-role {
+    margin-top: 10rpx;
+  }
+  
+  .role-tag {
+    display: inline-block;
+    padding: 5rpx 15rpx;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  
+  .role-student {
+    background-color: #f6ffed;
+    color: #52c41a;
+  }
+  
+  .role-teacher {
+    background-color: #fffbe6;
+    color: #faad14;
+  }
+  
+  .role-admin {
+    background-color: #fff2f0;
+    color: #ff4d4f;
+  }
+  
+  .user-actions {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    margin-bottom: 10rpx;
+    padding: 8rpx 15rpx;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  
+  .edit-btn {
+    background-color: #faad14;
+    color: #fff;
+    border: none;
+  }
+  
+  .delete-btn {
+    background-color: #ff4d4f;
+    color: #fff;
+    border: none;
+  }
+  
+  .empty-tip {
+    text-align: center;
+    color: #999;
+    padding: 100rpx 0;
+    font-size: 16px;
+  }
+  
+  .form-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+  
+  .add-user-form {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600rpx;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 30rpx;
+    z-index: 1001;
+  }
+  
+  .form-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20rpx;
+    text-align: center;
+  }
+  
+  .form-item {
+    margin-bottom: 20rpx;
+  }
+  
+  .form-label {
+    display: block;
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 10rpx;
+  }
+  
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    padding: 15rpx;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  
+  .picker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15rpx;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #666;
+  }
+  
+  .arrow {
+    width: 20rpx;
+    height: 20rpx;
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30rpx;
+  }
+  
+  .form-btn {
+    flex: 1;
+    padding: 15rpx;
+    border-radius: 5px;
+    font-size: 16px;
+    margin: 0 10rpx;
+  }
+  
+  .cancel-btn {
+    background-color: #ccc;
+    color: #666;
+    border: none;
+  }
+  
+  .submit-btn {
+    background-color: #3cc51f;
+    color: #fff;
+    border: none;
+  }

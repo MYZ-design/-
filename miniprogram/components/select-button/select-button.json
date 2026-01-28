@@ -1,0 +1,17 @@
+{
+    "component": true,
+    "properties": {
+      "courseId": {
+        "type": "String",
+        "value": ""
+      },
+      "selected": {
+        "type": "Boolean",
+        "value": false
+      },
+      "disabled": {
+        "type": "Boolean",
+        "value": false
+      }
+    }
+  }

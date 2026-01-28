@@ -1,0 +1,121 @@
+<!-- comments.wxml -->
+<view class="container">
+  <!-- 课程名称 -->
+  <view class="course-name">
+    {{courseName}}
+  </view>
+
+  <!-- 评价输入区域 -->
+  <view class="comment-input-area" wx:if="{{hasSelected}}">
+    <view class="rating-select">
+      <text class="rating-label">评分：</text>
+      <view class="stars">
+        <image 
+          class="star {{rating >= 1 ? 'selected' : ''}}" 
+          src="/images/star.png" 
+          data-rating="1"
+          bindtap="selectRating"
+        ></image>
+        <image 
+          class="star {{rating >= 2 ? 'selected' : ''}}" 
+          src="/images/star.png" 
+          data-rating="2"
+          bindtap="selectRating"
+        ></image>
+        <image 
+          class="star {{rating >= 3 ? 'selected' : ''}}" 
+          src="/images/star.png" 
+          data-rating="3"
+          bindtap="selectRating"
+        ></image>
+        <image 
+          class="star {{rating >= 4 ? 'selected' : ''}}" 
+          src="/images/star.png" 
+          data-rating="4"
+          bindtap="selectRating"
+        ></image>
+        <image 
+          class="star {{rating >= 5 ? 'selected' : ''}}" 
+          src="/images/star.png" 
+          data-rating="5"
+          bindtap="selectRating"
+        ></image>
+      </view>
+    </view>
+    
+    <textarea 
+      class="comment-input" 
+      placeholder="请输入您的评价..." 
+      value="{{newComment}}"
+      bindinput="inputComment"
+    ></textarea>
+    
+    <button 
+      class="submit-btn" 
+      bindtap="submitComment"
+      disabled="{{!newComment.trim()}}"
+    >
+      提交评价
+    </button>
+  </view>
+  
+  <view class="not-selected" wx:else>
+    <text>只有已选课程才能评价</text>
+  </view>
+
+  <!-- 评价列表 -->
+  <block wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <block wx:else>
+    <view class="comments-title">
+      <text>评价列表</text>
+      <text class="comments-count">({{comments.length}})</text>
+    </view>
+    
+    <block wx:if="{{comments.length > 0}}">
+      <view class="comments-list">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="_id">
+          <view class="comment-header">
+            <text class="user-name">{{userName}}</text>
+            <view class="comment-rating">
+              <image 
+                class="star {{rating >= 1 ? 'selected' : ''}}" 
+                src="/images/star.png" 
+              ></image>
+              <image 
+                class="star {{rating >= 2 ? 'selected' : ''}}" 
+                src="/images/star.png" 
+              ></image>
+              <image 
+                class="star {{rating >= 3 ? 'selected' : ''}}" 
+                src="/images/star.png" 
+              ></image>
+              <image 
+                class="star {{rating >= 4 ? 'selected' : ''}}" 
+                src="/images/star.png" 
+              ></image>
+              <image 
+                class="star {{rating >= 5 ? 'selected' : ''}}" 
+                src="/images/star.png" 
+              ></image>
+            </view>
+            <text class="comment-time">{{createTime}}</text>
+          </view>
+          <view class="comment-content">
+            {{content}}
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <block wx:else>
+      <view class="no-comments">
+        <text>暂无评价</text>
+      </view>
+    </block>
+  </block>
+</view>

@@ -1,0 +1,101 @@
+/** fonts.wxss **/
+/* 字体大小 */
+.font-xs {
+    font-size: 24rpx;
+  }
+  
+  .font-sm {
+    font-size: 28rpx;
+  }
+  
+  .font-md {
+    font-size: 32rpx;
+  }
+  
+  .font-lg {
+    font-size: 36rpx;
+  }
+  
+  .font-xl {
+    font-size: 40rpx;
+  }
+  
+  .font-xxl {
+    font-size: 48rpx;
+  }
+  
+  /* 字体粗细 */
+  .font-thin {
+    font-weight: 100;
+  }
+  
+  .font-light {
+    font-weight: 300;
+  }
+  
+  .font-normal {
+    font-weight: 400;
+  }
+  
+  .font-medium {
+    font-weight: 500;
+  }
+  
+  .font-bold {
+    font-weight: bold;
+  }
+  
+  .font-black {
+    font-weight: 900;
+  }
+  
+  /* 字体样式 */
+  .font-italic {
+    font-style: italic;
+  }
+  
+  .font-underline {
+    text-decoration: underline;
+  }
+  
+  .font-line-through {
+    text-decoration: line-through;
+  }
+  
+  /* 字间距 */
+  .letter-spacing-1 {
+    letter-spacing: 1rpx;
+  }
+  
+  .letter-spacing-2 {
+    letter-spacing: 2rpx;
+  }
+  
+  .letter-spacing-3 {
+    letter-spacing: 3rpx;
+  }
+  
+  /* 行高 */
+  .line-height-1 {
+    line-height: 1;
+  }
+  
+  .line-height-1-2 {
+    line-height: 1.2;
+  }
+  
+  .line-height-1-4 {
+    line-height: 1.4;
+  }
+  
+  .line-height-1-6 {
+    line-height: 1.6;
+  }
+  
+  .line-height-1-8 {
+    line-height: 1.8;
+  }
+  
+  .line-height-2 {
+    line-height: 2;
+  }

@@ -1,0 +1,18 @@
+<!-- comment-item.wxml -->
+<view class="comment-item">
+  <view class="comment-header">
+    <view class="user-info">
+      <view class="user-name">{{comment.studentName || '匿名用户'}}</view>
+      <view class="comment-time">{{comment.createTime}}</view>
+    </view>
+    <view class="rating-stars">
+      <block wx:for="{{stars}}" wx:key="*this">
+        <image class="star {{item ? 'star-filled' : 'star-empty'}}" src="/images/star.png"></image>
+      </block>
+    </view>
+  </view>
+  
+  <view class="comment-content">
+    <text>{{comment.content}}</text>
+  </view>
+</view>

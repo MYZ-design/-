@@ -1,0 +1,81 @@
+<!-- admin-settings.wxml -->
+<view class="container">
+  <block wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <block wx:else>
+    <view class="settings-form">
+      <view class="form-title">系统设置</view>
+      
+      <view class="form-item">
+        <text class="form-label">当前学期：</text>
+        <picker 
+          bindchange="inputSettingInfo" 
+          value="{{settings.semester}}" 
+          range="{{semesters}}"
+          data-field="semester"
+        >
+          <view class="picker">
+            {{settings.semester || '请选择学期'}}
+            <image class="arrow" src="/images/arrow-down.png"></image>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">选课开始日期：</text>
+        <view class="date-picker" bindtap="selectDate" data-field="selectionStartDate">
+          <text class="date-text">{{settings.selectionStartDate || '请选择日期'}}</text>
+          <image class="arrow" src="/images/arrow-down.png"></image>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">选课结束日期：</text>
+        <view class="date-picker" bindtap="selectDate" data-field="selectionEndDate">
+          <text class="date-text">{{settings.selectionEndDate || '请选择日期'}}</text>
+          <image class="arrow" src="/images/arrow-down.png"></image>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">学生最大选课数：</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入最大选课数" 
+          type="number"
+          value="{{settings.maxCoursesPerStudent}}"
+          bindinput="inputSettingInfo"
+          data-field="maxCoursesPerStudent"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">启用消息通知：</text>
+        <switch 
+          checked="{{settings.notificationEnabled}}"
+          bindchange="toggleSwitch"
+          data-field="notificationEnabled"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">启用课程评价：</text>
+        <switch 
+          checked="{{settings.commentEnabled}}"
+          bindchange="toggleSwitch"
+          data-field="commentEnabled"
+        />
+      </view>
+      
+      <view class="form-actions">
+        <button class="form-btn save-btn" bindtap="saveSettings">
+          保存设置
+        </button>
+      </view>
+    </view>
+  </block>
+</view>

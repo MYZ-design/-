@@ -1,0 +1,29 @@
+{
+    "component": true,
+    "properties": {
+      "type": {
+        "type": "String",
+        "value": "bar"
+      },
+      "data": {
+        "type": "Array",
+        "value": []
+      },
+      "labels": {
+        "type": "Array",
+        "value": []
+      },
+      "title": {
+        "type": "String",
+        "value": ""
+      },
+      "width": {
+        "type": "Number",
+        "value": 600
+      },
+      "height": {
+        "type": "Number",
+        "value": 400
+      }
+    }
+  }

@@ -1,0 +1,61 @@
+<!-- courses.wxml -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="搜索课程" 
+      value="{{searchKeyword}}"
+      bindinput="searchCourses"
+    />
+    <button 
+      class="search-btn" 
+      bindtap="clearSearch"
+      wx:if="{{searchKeyword.length > 0}}"
+    >
+      清空
+    </button>
+  </view>
+  <!-- 分类筛选 -->
+  <view class="category-filter">
+    <scroll-view scroll-x="true" class="category-scroll">
+      <view 
+        class="category-item {{selectedCategory == item.id ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="selectCategory"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+  <!-- 课程列表 -->
+  <view class="course-list">
+    <block wx:if="{{filteredCourses.length > 0}}">
+      <course-card 
+        wx:for="{{filteredCourses}}" 
+        wx:key="_id"
+        course="{{item}}"
+        showSelection="true"
+        bind:select="handleCourseSelect"
+        data-id="{{item._id}}"
+      />
+    </block>
+    <block wx:else>
+      <view class="empty-tip">
+        暂无课程数据
+      </view>
+    </block>
+  </view>
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}">
+    <button 
+      class="load-more-btn" 
+      bindtap="loadMore"
+      disabled="{{loading}}"
+    >
+      {{loading ? '加载中...' : '加载更多'}}
+    </button>
+  </view>
+</view>

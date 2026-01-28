@@ -1,0 +1,90 @@
+/** my-courses.wxss **/
+.semester-select {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20rpx;
+    margin-bottom: 20rpx;
+  }
+  
+  .picker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    color: #333;
+  }
+  
+  .arrow {
+    width: 20rpx;
+    height: 20rpx;
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 100rpx 0;
+    color: #999;
+  }
+  
+  .course-list {
+    width: 100%;
+  }
+  
+  .course-item {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20rpx;
+  }
+  
+  .course-info {
+    padding: 20rpx;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .course-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10rpx;
+  }
+  
+  .course-teacher,
+  .course-time,
+  .course-location {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5rpx;
+  }
+  
+  .course-actions {
+    display: flex;
+    padding: 15rpx;
+  }
+  
+  .action-btn {
+    flex: 1;
+    margin: 0 10rpx;
+    padding: 10rpx;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  
+  .comment-btn {
+    background-color: #3cc51f;
+    color: #fff;
+    border: none;
+  }
+  
+  .cancel-btn {
+    background-color: #ff4d4f;
+    color: #fff;
+    border: none;
+  }
+  
+  .empty-tip {
+    text-align: center;
+    color: #999;
+    padding: 100rpx 0;
+    font-size: 16px;
+  }

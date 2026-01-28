@@ -1,0 +1,7 @@
+<!-- chart-component.wxml -->
+<view class="chart-container">
+  <canvas 
+    canvas-id="chartCanvas" 
+    style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+  ></canvas>
+</view>

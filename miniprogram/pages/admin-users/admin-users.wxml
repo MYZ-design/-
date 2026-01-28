@@ -1,0 +1,129 @@
+<!-- admin-users.wxml -->
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <button class="add-btn" bindtap="showAddUserForm">
+      添加用户
+    </button>
+  </view>
+
+  <!-- 用户列表 -->
+  <block wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <block wx:else>
+    <block wx:if="{{users.length > 0}}">
+      <view class="user-list">
+        <view class="user-item" wx:for="{{users}}" wx:key="_id">
+          <view class="user-info">
+            <view class="user-name">{{name}}</view>
+            <view class="user-id">学号：{{studentId}}</view>
+            <view class="user-class">班级：{{className}} {{grade}}</view>
+            <view class="user-role">
+              <text class="role-tag {{role === 'admin' ? 'role-admin' : (role === 'teacher' ? 'role-teacher' : 'role-student')}}">
+                {{role === 'admin' ? '管理员' : (role === 'teacher' ? '教师' : '学生')}}
+              </text>
+            </view>
+          </view>
+          
+          <view class="user-actions">
+            <button class="action-btn edit-btn" bindtap="editUser" data-id="{{_id}}">
+              编辑
+            </button>
+            <button class="action-btn delete-btn" bindtap="deleteUser" data-id="{{_id}}" data-name="{{name}}">
+              删除
+            </button>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <block wx:else>
+      <view class="empty-tip">
+        <text>暂无用户数据</text>
+      </view>
+    </block>
+  </block>
+
+  <!-- 添加用户表单 -->
+  <view class="form-mask" wx:if="{{showAddUser}}" bindtap="hideAddUserForm"></view>
+  <view class="add-user-form" wx:if="{{showAddUser}}">
+    <view class="form-title">添加用户</view>
+    
+    <view class="form-item">
+      <text class="form-label">姓名：</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入姓名" 
+        value="{{newUser.name}}"
+        bindinput="inputUserInfo"
+        data-field="name"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">学号：</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入学号" 
+        value="{{newUser.studentId}}"
+        bindinput="inputUserInfo"
+        data-field="studentId"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">班级：</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入班级" 
+        value="{{newUser.className}}"
+        bindinput="inputUserInfo"
+        data-field="className"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">年级：</text>
+      <picker 
+        bindchange="inputUserInfo" 
+        value="{{newUser.grade}}" 
+        range="{{grades}}"
+        data-field="grade"
+      >
+        <view class="picker">
+          {{newUser.grade || '请选择年级'}}
+          <image class="arrow" src="/images/arrow-down.png"></image>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">角色：</text>
+      <picker 
+        bindchange="inputUserInfo" 
+        value="{{newUser.role}}" 
+        range="{{roles}}" 
+        range-key="name"
+        data-field="role"
+      >
+        <view class="picker">
+          {{newUser.role === 'student' ? '学生' : (newUser.role === 'teacher' ? '教师' : '管理员')}}
+          <image class="arrow" src="/images/arrow-down.png"></image>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-actions">
+      <button class="form-btn cancel-btn" bindtap="hideAddUserForm">
+        取消
+      </button>
+      <button class="form-btn submit-btn" bindtap="addUser">
+        提交
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+<!-- message-tip.wxml -->
+<view class="message-tip-mask" wx:if="{{visible}}"></view>
+<view class="message-tip" wx:if="{{visible}}">
+  <block wx:if="{{icon !== 'none'}}">
+    <image class="tip-icon" src="/images/{{icon}}.png"></image>
+  </block>
+  <text class="tip-title">{{title}}</text>
+</view>

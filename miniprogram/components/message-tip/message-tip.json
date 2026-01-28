@@ -1,0 +1,21 @@
+{
+    "component": true,
+    "properties": {
+      "show": {
+        "type": "Boolean",
+        "value": false
+      },
+      "title": {
+        "type": "String",
+        "value": ""
+      },
+      "icon": {
+        "type": "String",
+        "value": "none"
+      },
+      "duration": {
+        "type": "Number",
+        "value": 2000
+      }
+    }
+  }

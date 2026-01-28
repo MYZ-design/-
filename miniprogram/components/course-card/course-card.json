@@ -1,0 +1,13 @@
+{
+    "component": true,
+    "properties": {
+      "course": {
+        "type": "Object",
+        "value": {}
+      },
+      "showSelection": {
+        "type": "Boolean",
+        "value": true
+      }
+    }
+  }

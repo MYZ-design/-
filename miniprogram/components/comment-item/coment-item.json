@@ -1,0 +1,9 @@
+{
+    "component": true,
+    "properties": {
+      "comment": {
+        "type": "Object",
+        "value": {}
+      }
+    }
+  }

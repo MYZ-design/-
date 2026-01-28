@@ -1,0 +1,79 @@
+<!-- profile.wxml -->
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="userinfo">
+    <block wx:if="{{hasUserInfo}}">
+      <image class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
+      <text class="userinfo-nickname">{{userInfo.nickName}}</text>
+      <view class="userinfo-role">
+        <text wx:if="{{hasBindAccount}}">
+          {{userRole == 'student' ? '学生' : (userRole == 'teacher' ? '教师' : '管理员')}}
+        </text>
+        <text wx:else class="bind-tip" bindtap="goToBindAccount">
+          点击绑定账号
+        </text>
+      </view>
+    </block>
+    <block wx:else>
+      <button open-type="getUserInfo" bindgetuserinfo="getUserInfo">
+        点击获取头像昵称
+      </button>
+    </block>
+  </view>
+
+  <!-- 学生信息区域 -->
+  <view class="student-info" wx:if="{{hasBindAccount && currentStudent}}">
+    <view class="info-item">
+      <text class="info-label">学生姓名：</text>
+      <text class="info-value">{{currentStudent.name}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">学生学号：</text>
+      <text class="info-value">{{currentStudent.studentId}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label">所在班级：</text>
+      <text class="info-value">{{currentStudent.className}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <!-- 已选课程 - 修复版本 -->
+    <view class="menu-item" bindtap="goToMyCourses" wx:if="{{hasBindAccount && currentStudent}}">
+      <!-- 使用默认图标代替可能不存在的图片 -->
+      <text class="menu-icon-text">📚</text>
+      <text class="menu-text">已选课程</text>
+      <text class="menu-arrow-text">→</text>
+    </view>
+    
+    <!-- 消息通知 -->
+    <view class="menu-item" bindtap="goToNotifications">
+      <text class="menu-icon-text">🔔</text>
+      <text class="menu-text">消息通知</text>
+      <view class="notification-badge" wx:if="{{notificationCount > 0}}">
+        <text>{{notificationCount}}</text>
+      </view>
+      <text class="menu-arrow-text">→</text>
+    </view>
+    
+    <!-- 我的评价 -->
+    <view class="menu-item" bindtap="goToComments" wx:if="{{hasBindAccount}}">
+      <text class="menu-icon-text">⭐</text>
+      <text class="menu-text">我的评价</text>
+      <text class="menu-arrow-text">→</text>
+    </view>
+    
+    <!-- 管理中心 -->
+    <view class="menu-item" bindtap="goToAdmin" wx:if="{{userRole == 'admin'}}">
+      <text class="menu-icon-text">⚙️</text>
+      <text class="menu-text">管理中心</text>
+      <text class="menu-arrow-text">→</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="logout">
+    <text>退出登录</text>
+  </view>
+</view>

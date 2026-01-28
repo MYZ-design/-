@@ -1,0 +1,55 @@
+<!-- bind-account.wxml -->
+<view class="container">
+  <view class="page-title">账号绑定</view>
+  
+  <view class="form">
+    <view class="form-item">
+      <text class="form-label">学号：</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入学号" 
+        value="{{studentId}}"
+        bindinput="inputStudentId"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">姓名：</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入姓名" 
+        value="{{name}}"
+        bindinput="inputName"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">班级：</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入班级" 
+        value="{{className}}"
+        bindinput="inputClassName"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">年级：</text>
+      <input 
+        class="form-input" 
+        placeholder="请输入年级" 
+        value="{{grade}}"
+        bindinput="inputGrade"
+      />
+    </view>
+    
+    <button 
+      class="bind-btn" 
+      bindtap="bindAccount"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      {{loading ? '绑定中...' : '绑定账号'}}
+    </button>
+  </view>
+</view>

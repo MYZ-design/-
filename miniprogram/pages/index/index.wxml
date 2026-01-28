@@ -1,0 +1,64 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="userinfo">
+    <block wx:if="{{hasUserInfo}}">
+      <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
+      <text class="userinfo-nickname">{{userInfo.nickName}}</text>
+      <view class="userinfo-role">
+        <text wx:if="{{hasBindAccount}}">
+          {{userRole == 'student' ? '学生' : (userRole == 'teacher' ? '教师' : '管理员')}}
+        </text>
+        <text wx:else class="bind-tip" bindtap="goToBindAccount">
+          点击绑定账号
+        </text>
+      </view>
+    </block>
+    <block wx:else>
+      <button wx:if="{{canIUse}}" open-type="getUserInfo" bindgetuserinfo="getUserInfo">
+        点击获取头像昵称
+      </button>
+      <view wx:else>
+        请使用2.10.4及以上版本的微信
+      </view>
+    </block>
+  </view>
+
+  <!-- 快速导航区域 -->
+  <view class="quick-nav">
+    <view class="nav-title">快速导航</view>
+    <view class="nav-grid">
+      <!-- 课程列表 -->
+      <view class="nav-item" bindtap="goToCourses">
+        <image class="nav-icon" src="/images/courses.png"></image>
+        <text class="nav-text">课程列表</text>
+      </view>
+      
+      <!-- 我的课程 -->
+      <view class="nav-item" bindtap="goToMyCourses">
+        <image class="nav-icon" src="/images/my-courses.png"></image>
+        <text class="nav-text">我的课程</text>
+      </view>
+      
+      <!-- 个人中心 -->
+      <view class="nav-item" bindtap="goToProfile">
+        <image class="nav-icon" src="/images/profile.png"></image>
+        <text class="nav-text">个人中心</text>
+      </view>
+      
+      <!-- 管理员入口 -->
+      <view class="nav-item" bindtap="goToAdmin" wx:if="{{userRole == 'admin'}}">
+        <image class="nav-icon" src="/images/admin.png"></image>
+        <text class="nav-text">管理中心</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统公告区域 -->
+  <view class="notice">
+    <view class="notice-title">系统公告</view>
+    <view class="notice-content">
+      <text>欢迎使用小学选课系统！请先绑定学生账号，然后开始选课。</text>
+    </view>
+  </view>
+</view>

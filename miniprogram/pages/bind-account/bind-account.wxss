@@ -1,0 +1,51 @@
+/** bind-account.wxss **/
+.page-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin: 40rpx 0;
+  }
+  
+  .form {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 40rpx;
+  }
+  
+  .form-item {
+    margin-bottom: 30rpx;
+  }
+  
+  .form-label {
+    display: block;
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 10rpx;
+  }
+  
+  .form-input {
+    width: 100%;
+    padding: 15rpx;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  
+  .bind-btn {
+    width: 100%;
+    background-color: #3cc51f;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 15rpx;
+    font-size: 18px;
+    margin-top: 20rpx;
+  }
+  
+  .bind-btn:disabled {
+    background-color: #ccc;
+    color: #999;
+  }

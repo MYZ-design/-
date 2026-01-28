@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "课程列表",
+    "usingComponents": {
+      "course-card": "/components/course-card/course-card"
+    }
+  }

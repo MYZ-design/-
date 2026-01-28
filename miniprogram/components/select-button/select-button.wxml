@@ -1,0 +1,22 @@
+<!-- select-button.wxml -->
+<view class="select-button">
+  <block wx:if="{{selected}}">
+    <button 
+      class="btn btn-cancel {{loading ? 'btn-loading' : ''}}" 
+      bindtap="cancelSelect"
+      disabled="{{loading || disabled}}"
+    >
+      {{loading ? '取消中...' : '取消选课'}}
+    </button>
+  </block>
+  
+  <block wx:else>
+    <button 
+      class="btn btn-select {{loading ? 'btn-loading' : ''}} {{disabled ? 'btn-disabled' : ''}}" 
+      bindtap="selectCourse"
+      disabled="{{loading || disabled}}"
+    >
+      {{loading ? '选课中...' : (disabled ? '已满员' : '选课')}}
+    </button>
+  </block>
+</view>

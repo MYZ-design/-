@@ -1,0 +1,25 @@
+<!-- course-card.wxml -->
+<view class="course-card" bindtap="viewCourseDetail">
+  <view class="course-info">
+    <view class="course-title">{{course.name}}</view>
+    <view class="course-teacher">授课教师：{{course.teacher}}</view>
+    <view class="course-time">上课时间：{{course.time}}</view>
+    <view class="course-location">上课地点：{{course.location}}</view>
+    <view class="course-category">
+      <text class="category-tag">{{course.category}}</text>
+    </view>
+    <view class="course-count">
+      已选人数：{{course.selectedCount || 0}}/{{course.maxStudents || 40}}
+    </view>
+  </view>
+  
+  <view class="course-actions" wx:if="{{showSelection}}">
+    <button 
+      class="action-btn {{course.selectedCount >= (course.maxStudents || 40) ? 'btn-disabled' : 'btn-select'}}" 
+      bindtap="selectCourse"
+      disabled="{{course.selectedCount >= (course.maxStudents || 40)}}"
+    >
+      {{course.selectedCount >= (course.maxStudents || 40) ? '已满员' : '选课'}}
+    </button>
+  </view>
+</view>

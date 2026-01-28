@@ -1,0 +1,74 @@
+<!-- course-detail.wxml -->
+<view class="container">
+  <block wx:if="{{loading}}">
+    <view class="loading">
+      <text>加载中...</text>
+    </view>
+  </block>
+  
+  <block wx:else>
+    <block wx:if="{{course}}">
+      <!-- 课程基本信息 -->
+      <view class="course-info">
+        <view class="course-title">{{course.name}}</view>
+        <view class="course-teacher">授课教师：{{course.teacher}}</view>
+        <view class="course-time">上课时间：{{course.time}}</view>
+        <view class="course-location">上课地点：{{course.location}}</view>
+        <view class="course-category">课程分类：{{course.categoryName}}</view>
+        <view class="course-count">
+          已选人数：{{selectedCount}}/{{maxCount}}
+          <text class="count-full" wx:if="{{selectedCount >= maxCount && maxCount > 0}}">（已满）</text>
+        </view>
+      </view>
+      <!-- 课程描述 -->
+      <view class="course-desc">
+        <view class="desc-title">课程介绍</view>
+        <view class="desc-content">{{course.description}}</view>
+      </view>
+      <!-- 选课操作区域 -->
+      <view class="select-area" wx:if="{{userRole == 'student'}}">
+        <block wx:if="{{hasSelected}}">
+          <button class="btn btn-cancel" bindtap="cancelSelect">
+            取消选课
+          </button>
+        </block>
+        <block wx:else>
+          <button 
+            class="btn {{canSelect ? '' : 'btn-disabled'}}" 
+            bindtap="selectCourse"
+            disabled="{{!canSelect}}"
+          >
+            {{selectTip}}
+          </button>
+        </block>
+      </view>
+      <!-- 评价区域 -->
+      <view class="comments-area">
+        <view class="comments-title">
+          <text>课程评价</text>
+          <button class="comment-btn" bindtap="goToComments">
+            查看全部
+          </button>
+        </view>
+        
+        <view class="comments-list" wx:if="{{course.comments && course.comments.length > 0}}">
+          <view class="comment-item" wx:for="{{course.comments.slice(0, 2)}}" wx:key="_id">
+            <view class="comment-user">{{comment.userName}}</view>
+            <view class="comment-content">{{comment.content}}</view>
+            <view class="comment-time">{{comment.createTime}}</view>
+          </view>
+        </view>
+        
+        <view class="no-comments" wx:else>
+          <text>暂无评价</text>
+        </view>
+      </view>
+    </block>
+    
+    <block wx:else>
+      <view class="empty-tip">
+        暂无课程信息
+      </view>
+    </block>
+  </block>
+</view>
